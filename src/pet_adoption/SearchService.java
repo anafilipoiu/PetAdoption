@@ -34,7 +34,6 @@ public class SearchService {
                 .map(petMap::get)
                 .filter(p -> species.map(s -> s.equalsIgnoreCase(p.getSpeciesType())).orElse(true))
                 .filter(p -> minAge.map(age -> p.getAge() >= age).orElse(true))
-                .filter(p -> specialNeeds.map(sn -> (p instanceof SpecialNeedsPetDecorator) == sn).orElse(true))
                 .collect(Collectors.toList());
 
         cache.put(query, results.stream().map(Pet::getId).collect(Collectors.toList()));

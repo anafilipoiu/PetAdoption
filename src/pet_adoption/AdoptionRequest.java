@@ -15,6 +15,6 @@ public class AdoptionRequest {
         return adopter;
     }
     public boolean isSpecialNeeds() {
-        return pet instanceof SpecialNeedsPetDecorator;
+        return pet.getSpecialNeeds() != null;
     }
 }

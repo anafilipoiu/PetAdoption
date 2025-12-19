@@ -13,6 +13,7 @@ public abstract class Pet {
     protected AvailabilityStatus status;
     protected String arrival;
     protected boolean vaccinated;
+    protected SpecialNeeds specialNeeds = null;
 
     private final List<PetObserver> observers = new ArrayList<>();
     private final List<MedicalRecord> medicalRecords = new ArrayList<>();
@@ -86,12 +87,13 @@ public abstract class Pet {
     public boolean isAvailable() {
         return status != AvailabilityStatus.ADOPTED;
     }
-
+    
     // --- Setters ---
     public void setName(String name) { this.name = name; }
     public void setAge(int age) { this.age = age; }
     public void setBreed(String breed) { this.breed = breed; }
     public void setVaccinated(boolean vaccinated) { this.vaccinated = vaccinated; }
+    public void setSpecialNeeds(SpecialNeeds sn) { this.specialNeeds = sn; }
 
 
 
@@ -104,4 +106,5 @@ public abstract class Pet {
     public AvailabilityStatus getStatus() { return status; }
     public String getArrival() { return arrival; }
     public boolean isVaccinated() { return vaccinated; }
+    public SpecialNeeds getSpecialNeeds() {return specialNeeds;}
 }

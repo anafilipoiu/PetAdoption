@@ -277,7 +277,7 @@ public class Main {
     }
 
     // ================= ANALYTICS DASHBOARD =================
-    private static void analyticsDashboard() {
+        private static void analyticsDashboard() {
         System.out.println("\n=== Analytics Dashboard ===");
 
         // Total pets
@@ -295,8 +295,14 @@ public class Main {
         System.out.println("Available pets: " + availablePets);
 
         // Special needs pets
-        long specialNeedsPets = allPets.stream().filter(p -> p instanceof SpecialNeedsPetDecorator).count();
-        System.out.println("Special needs pets: " + specialNeedsPets);
+        
+        int specialNeedsCount = 0;
+        for (Pet p : allPets) {
+        	if(p.getSpecialNeeds() != null) {
+        		specialNeedsCount ++;
+        	}
+        }
+        System.out.println("Special needs pets: " + specialNeedsCount);
 
         // Total adopters
         List<Adopter> allAdopters = adopterRepo.findAll();
@@ -382,7 +388,8 @@ public class Main {
             if (!medicalReq.equalsIgnoreCase("none") ||
                     !trainingNeeds.equalsIgnoreCase("none") ||
                     !careInstructions.equalsIgnoreCase("none")) {
-                p = new SpecialNeedsPetDecorator(p, medicalReq, trainingNeeds, careInstructions);
+            	SpecialNeeds specialN = new SpecialNeeds(medicalReq, trainingNeeds, careInstructions);
+            	p.setSpecialNeeds(specialN);
             }
         }
 

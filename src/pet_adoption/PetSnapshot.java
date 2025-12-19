@@ -19,11 +19,14 @@ public class PetSnapshot implements Serializable {
         this.vaccinated = pet.isVaccinated();
 
         String med = null, train = null, care = null;
-        if (pet instanceof SpecialNeedsPetDecorator dec) {
-            med = dec.getMedicalRequirements();
-            train = dec.getTrainingNeeds();
-            care = dec.getCareInstructions();
+        
+        SpecialNeeds sn = pet.getSpecialNeeds();
+        if(sn != null) {
+        	med = sn.getMedicalRequirements();
+            train = sn.getTrainingNeeds();
+            care = sn.getCareInstructions();
         }
+        
         this.medicalRequirements = med;
         this.trainingNeeds = train;
         this.careInstructions = care;
